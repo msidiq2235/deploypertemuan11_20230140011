@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif}
+        body{background-color:#f3f4f6;display:flex;justify-content:center;align-items:center;min-height:100vh}
+        .container{width:100%;max-width:400px;padding:1.5rem}
+        .profile-card{background:#ffffff;padding:2.5rem 2rem;border-radius:1rem;box-shadow:0 10px 25px -5px rgba(0,0,0,0.1),0 8px 10px -6px rgba(0,0,0,0.1)}
+        .profile-header{text-align:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid #e5e7eb}
+        .profile-header h1{font-size:1.5rem;font-weight:700;color:#111827}
+        .info-group{margin-bottom:1.25rem}
+        .info-label{display:block;font-size:0.875rem;font-weight:500;color:#6b7280;margin-bottom:0.25rem}
+        .info-value{display:block;font-size:1rem;color:#1f2937;background:#f9fafb;padding:0.75rem 1rem;border:1px solid #d1d5db;border-radius:0.5rem;font-weight:500}
+        .btn-logout{display:block;width:100%;text-align:center;padding:0.75rem 1rem;font-size:1rem;font-weight:600;color:#ffffff;background:#ef4444;border:none;border-radius:0.5rem;cursor:pointer;transition:all 0.2s;margin-top:2rem;text-decoration:none}
+        .btn-logout:hover{background:#dc2626;transform:translateY(-1px);box-shadow:0 4px 6px -1px rgba(239,68,68,0.4)}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <h1>Home</h1>
+        </div>
+        <div class="info-group">
+            <span class="info-label">Username</span>
+            <span class="info-value" th:text="${user.username}">-</span>
+        </div>
+        <div class="info-group">
+            <span class="info-label">Nama</span>
+            <span class="info-value" th:text="${profile.nama}">-</span>
+        </div>
+        <div class="info-group">
+            <span class="info-label">Alamat</span>
+            <span class="info-value" th:text="${profile.alamat}">-</span>
+        </div>
+        <a th:href="@{/logout}" class="btn-logout">Logout</a>
+    </div>
+</div>
+</body>
+</html>
